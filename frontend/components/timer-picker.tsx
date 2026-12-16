@@ -27,33 +27,36 @@ export function timerMinutes({ choice, amount, unit }: Timer) {
 export function TimerPicker({ timer, onChange }: { timer: Timer; onChange: (timer: Timer) => void }) {
   const invalid = timerMinutes(timer) === null;
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex w-full flex-col gap-4">
       <Field>
         <FieldLabel id="timer-label">Delete after</FieldLabel>
         <ToggleGroup
           aria-labelledby="timer-label"
           variant="outline"
-          className="flex-wrap"
+          spacing={0}
+          className="w-full"
           value={[timer.choice]}
           onValueChange={([choice]) => choice && onChange({ ...timer, choice })}
         >
-          <ToggleGroupItem value="3">3 min</ToggleGroupItem>
-          <ToggleGroupItem value="10">10 min</ToggleGroupItem>
-          <ToggleGroupItem value="30">30 min</ToggleGroupItem>
-          <ToggleGroupItem value="custom">Custom</ToggleGroupItem>
-          <ToggleGroupItem value="never">Never</ToggleGroupItem>
+          <ToggleGroupItem className="flex-1" value="3">3 min</ToggleGroupItem>
+          <ToggleGroupItem className="flex-1" value="10">10 min</ToggleGroupItem>
+          <ToggleGroupItem className="flex-1" value="30">30 min</ToggleGroupItem>
+          <ToggleGroupItem className="flex-1" value="custom">Custom</ToggleGroupItem>
+          <ToggleGroupItem className="flex-1" value="never">Never</ToggleGroupItem>
         </ToggleGroup>
       </Field>
 
       {timer.choice === "custom" && (
         <Field data-invalid={invalid}>
-          <FieldLabel htmlFor="timer-amount">Custom timer</FieldLabel>
+          <FieldLabel htmlFor="timer-amount" className="sr-only">
+            Custom timer
+          </FieldLabel>
           <div className="flex gap-2">
             <Input
               id="timer-amount"
               type="number"
               min={1}
-              className="w-24"
+              className="flex-1"
               value={timer.amount}
               aria-invalid={invalid}
               onChange={(event) => onChange({ ...timer, amount: event.target.value })}

@@ -1,5 +1,5 @@
 {
-  "name": "upload_thing",
+  "name": "upload-thing",
   "type": "module",
   "scripts": {
     "dev": "cf dev",

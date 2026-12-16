@@ -1,4 +1,4 @@
-# upload_thing
+# upload-thing
 
 Password-protected file and text sharing. Everything can delete itself on a timer.
 

@@ -7,11 +7,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-figtree);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
-  --font-serif: var(--font-newsreader);
+  --font-heading: var(--font-figtree);
   --color-warning: var(--warning);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -58,11 +58,18 @@
   --border: oklch(1 0.01 90 / 10%);
   --input: oklch(1 0.01 90 / 14%);
   --ring: oklch(0.6 0.01 85);
-  --radius: 0.25rem;
+  --radius: 0.3rem;
+}
+
+/* "January sunrise" from feralui.dev/gradients, darkened by half so white text stays readable. */
+@utility bg-dusk {
+  background-image: linear-gradient(to bottom in oklab, #1e212c 0%, #222733 10%, #2d3644 20%, #404755 30%, #565967 40%, #6a5c6a 48%, #7d5b67 56%, #86535f 64%, #864853 72%, #864343 82%, #864133 92%, #864032 100%);
 }
 
 @layer base {
   * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
     @apply border-border outline-ring/50;
   }
   body {

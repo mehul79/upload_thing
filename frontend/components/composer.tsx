@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ClipboardPasteIcon } from "@/components/ui/clipboard-paste";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
@@ -52,7 +51,9 @@ export function Composer({ onUploaded }: { onUploaded: (file: StoredFile) => voi
   function drop(event: DragEvent) {
     event.preventDefault();
     setDragging(false);
-    if (!busy) addFiles([...event.dataTransfer.files]);
+    if (busy || !event.dataTransfer.files.length) return;
+    setTab("upload");
+    addFiles([...event.dataTransfer.files]);
   }
 
   async function send(file: File, timerValue: string) {
@@ -90,9 +91,19 @@ export function Composer({ onUploaded }: { onUploaded: (file: StoredFile) => voi
   }
 
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-6">
-        <Tabs value={tab} onValueChange={setTab} className="gap-6">
+    <Card
+      className={cn("min-h-0 transition-shadow", dragging && "ring-2 ring-ring")}
+      onDragOver={(event) => {
+        event.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+      }}
+      onDrop={drop}
+    >
+      <CardContent className="flex min-h-0 flex-1 flex-col">
+        <Tabs value={tab} onValueChange={setTab} className="min-h-0 flex-1 gap-4">
           <TabsList>
             <TabsTrigger value="upload" disabled={busy}>
               Upload
@@ -102,129 +113,111 @@ export function Composer({ onUploaded }: { onUploaded: (file: StoredFile) => voi
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="upload" className="flex flex-col gap-4">
-            <Empty
-              className={cn("border transition-colors", dragging && "border-ring bg-muted/50")}
-              onDragOver={(event) => {
-                event.preventDefault();
-                setDragging(true);
+          <TabsContent value="upload" className="flex min-h-72 flex-1 flex-col gap-3 lg:min-h-0">
+            <input
+              ref={fileInput}
+              type="file"
+              aria-label="Files to upload"
+              multiple
+              hidden
+              onChange={(event) => {
+                addFiles([...(event.target.files ?? [])]);
+                event.target.value = ""; // lets the same file be picked again
               }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={drop}
-            >
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Upload01Icon />
-                </EmptyMedia>
-                <EmptyTitle>Drop files here</EmptyTitle>
-                <EmptyDescription>Any type, up to 64 MB each.</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <input
-                  ref={fileInput}
-                  type="file"
-                  aria-label="Files to upload"
-                  multiple
-                  hidden
-                  onChange={(event) => {
-                    addFiles([...(event.target.files ?? [])]);
-                    event.target.value = ""; // lets the same file be picked again
-                  }}
-                />
+            />
+            {queue.length === 0 ? (
+              <Empty className="border">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <Upload01Icon />
+                  </EmptyMedia>
+                  <EmptyTitle>Drop files here</EmptyTitle>
+                  <EmptyDescription>Any type, up to 64 MB each</EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent>
+                  <Button variant="outline" onClick={() => fileInput.current?.click()}>
+                    Choose files
+                  </Button>
+                </EmptyContent>
+              </Empty>
+            ) : (
+              <>
+                <ItemGroup className="max-h-96 min-h-0 flex-1 gap-2 overflow-y-auto lg:max-h-none">
+                  {queue.map((file, index) => (
+                    <Item key={index} role="listitem" variant="muted" size="xs" className="flex-nowrap">
+                      <ItemMedia variant="icon">
+                        <HugeiconsIcon icon={File01Icon} strokeWidth={2} />
+                      </ItemMedia>
+                      <ItemContent className="min-w-0">
+                        <ItemTitle className="break-all">{file.name}</ItemTitle>
+                        <ItemDescription>{formatSize(file.size)}</ItemDescription>
+                      </ItemContent>
+                      <ItemActions>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Remove ${file.name}`}
+                          disabled={busy}
+                          onClick={() => setQueue(queue.filter((queued) => queued !== file))}
+                        >
+                          <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
+                        </Button>
+                      </ItemActions>
+                    </Item>
+                  ))}
+                </ItemGroup>
                 <Button variant="outline" disabled={busy} onClick={() => fileInput.current?.click()}>
-                  Choose files
+                  Add more files
                 </Button>
-              </EmptyContent>
-            </Empty>
-
-            {queue.length > 0 && (
-              <ItemGroup className="gap-2">
-                {queue.map((file, index) => (
-                  <Item key={index} role="listitem" variant="muted" size="xs">
-                    <ItemMedia variant="icon">
-                      <HugeiconsIcon icon={File01Icon} strokeWidth={2} />
-                    </ItemMedia>
-                    <ItemContent className="min-w-0">
-                      <ItemTitle className="break-all">{file.name}</ItemTitle>
-                      <ItemDescription>{formatSize(file.size)}</ItemDescription>
-                    </ItemContent>
-                    <ItemActions>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Remove ${file.name}`}
-                        disabled={busy}
-                        onClick={() => setQueue(queue.filter((queued) => queued !== file))}
-                      >
-                        <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-                      </Button>
-                    </ItemActions>
-                  </Item>
-                ))}
-              </ItemGroup>
+              </>
             )}
           </TabsContent>
 
-          <TabsContent value="paste">
-            <FieldGroup className="gap-4">
-              <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
-                <Field>
-                  <FieldLabel htmlFor="paste-name">Name</FieldLabel>
-                  <Input
-                    id="paste-name"
-                    placeholder="paste"
-                    maxLength={200}
-                    disabled={busy}
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                  />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="paste-format">Format</FieldLabel>
-                  <Select
-                    items={PASTE_FORMATS}
-                    disabled={busy}
-                    value={format}
-                    onValueChange={(value) => value && setFormat(value)}
-                  >
-                    <SelectTrigger id="paste-format">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {PASTE_FORMATS.map(({ value, label }) => (
-                          <SelectItem key={value} value={value}>
-                            {label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
-              </div>
-              <Field>
-                <FieldLabel htmlFor="paste-text">Content</FieldLabel>
-                <Textarea
-                  id="paste-text"
-                  className="max-h-112 min-h-56 overflow-auto font-mono whitespace-pre"
-                  placeholder="Paste text or code"
-                  spellCheck={false}
-                  disabled={busy}
-                  value={text}
-                  onChange={(event) => setText(event.target.value)}
-                />
-                <FieldDescription className="tabular-nums">
-                  {text ? text.split("\n").length.toLocaleString("en") : 0} lines
-                </FieldDescription>
-              </Field>
-            </FieldGroup>
+          <TabsContent value="paste" className="flex min-h-72 flex-1 flex-col gap-3 lg:min-h-0">
+            <Textarea
+              aria-label="Content"
+              className="field-sizing-fixed min-h-0 flex-1 font-mono whitespace-pre"
+              placeholder="Paste text or code"
+              spellCheck={false}
+              disabled={busy}
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+            />
+            <div className="flex items-center gap-2">
+              <Input
+                aria-label="Name"
+                placeholder="Name, optional"
+                maxLength={200}
+                disabled={busy}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+              <Select
+                items={PASTE_FORMATS}
+                disabled={busy}
+                value={format}
+                onValueChange={(value) => value && setFormat(value)}
+              >
+                <SelectTrigger aria-label="Format" className="w-36">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {PASTE_FORMATS.map(({ value, label }) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
           </TabsContent>
         </Tabs>
-
-        <TimerPicker timer={timer} onChange={setTimer} />
       </CardContent>
 
       <CardFooter className="flex-col items-stretch gap-4">
+        <TimerPicker timer={timer} onChange={setTimer} />
         {progress && (
           <Progress value={progress.percent}>
             <ProgressLabel className="min-w-0 flex-1 truncate">{progress.name}</ProgressLabel>
