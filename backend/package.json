@@ -7,7 +7,7 @@
     "deploy": "cf deploy",
     "typecheck": "cf workers types && tsc",
     "test": "node --test src/*.test.ts",
-    "db:local": "cf d1 migrations apply 9b679ab2-459e-4e9b-9ae0-58f34c8e231b --local"
+    "db:local": "cf d1 migrations apply a52a14c5-6774-42ce-96ed-dce1de779d4f --local"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",
