@@ -1,4 +1,4 @@
-# Tagbin
+# upload_thing
 
 Password-protected file and text sharing. Everything can delete itself on a timer.
 

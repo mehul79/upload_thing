@@ -38,7 +38,7 @@ export function Dashboard() {
     <main className="mx-auto flex w-full max-w-6xl flex-1 animate-in flex-col gap-12 px-6 py-12 duration-500 fade-in slide-in-from-bottom-3 motion-reduce:animate-none sm:py-20">
       <header className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-5xl leading-none tracking-tight">Tagbin</h1>
+          <h1 className="font-serif text-5xl leading-none tracking-tight">upload_thing</h1>
           <p className="text-muted-foreground">Share files and text that delete themselves.</p>
         </div>
         <Button variant="outline" onClick={() => setPassword(null)}>

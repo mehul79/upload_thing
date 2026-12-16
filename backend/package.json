@@ -1,5 +1,5 @@
 {
-  "name": "tagbin-api",
+  "name": "upload_thing",
   "type": "module",
   "scripts": {
     "dev": "cf dev",

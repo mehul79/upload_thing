@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Tagbin",
+  title: "upload_thing",
   description: "Share files and text that delete themselves.",
   robots: { index: false },
 };

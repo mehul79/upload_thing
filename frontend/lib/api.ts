@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5173";
-const STORAGE_KEY = "tagbin-password";
+const STORAGE_KEY = "upload_thing-password";
 
 export const MAX_BYTES = 64 * 1024 * 1024;
 

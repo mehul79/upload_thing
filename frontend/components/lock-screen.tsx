@@ -32,7 +32,7 @@ export function LockScreen() {
         <CardHeader>
           <SquareLock01Icon className="mb-4 text-muted-foreground" />
           <CardTitle>
-            <h1 className="font-serif text-3xl tracking-tight">Tagbin</h1>
+            <h1 className="font-serif text-3xl tracking-tight">upload_thing</h1>
           </CardTitle>
           <CardDescription>Enter the shared password to open the files.</CardDescription>
         </CardHeader>

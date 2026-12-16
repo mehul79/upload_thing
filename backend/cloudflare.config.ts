@@ -3,7 +3,7 @@ import * as entrypoint from './src/index.ts' with { type: 'cf-worker' }
 
 export default defineConfig({
   worker: {
-    name: 'tagbin-api',
+    name: 'upload-thing',
     compatibilityDate: '2026-12-10',
     entrypoint,
     triggers: [triggers.scheduled({ schedule: '* * * * *' })],
