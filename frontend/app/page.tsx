@@ -5,7 +5,7 @@ import { Dashboard } from "@/components/dashboard";
 import { LockScreen } from "@/components/lock-screen";
 import { usePassword } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import dandelion from "@/public/dandelion.webp";
+import plane from "@/public/paper-plane.webp";
 
 export default function Home() {
   const password = usePassword();
@@ -19,13 +19,13 @@ export default function Home() {
           password && "opacity-40",
         )}
       >
-        {/* On short windows the seeds would drift behind the headline, so they fade out first. */}
+        {/* Full height only on wide windows; on squarer ones the wing would cover the headline. */}
         <Image
-          src={dandelion}
+          src={plane}
           alt=""
           priority
           unoptimized
-          className="h-1/2 w-full object-cover object-[72%_50%] lg:h-full lg:object-right sm:[@media(max-height:55rem)]:mask-l-from-40% sm:[@media(max-height:55rem)]:mask-l-to-75%"
+          className="h-1/2 w-full object-cover object-[82%_50%] [@media(min-width:80rem)_and_(min-aspect-ratio:1.6)]:h-full"
         />
       </div>
       {/* undefined until the browser has loaded */}
