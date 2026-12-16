@@ -29,7 +29,7 @@ npx cf d1 migrations apply <DATABASE_ID>
 npx cf deploy --secrets-file .env.production   # same keys as .dev.vars, gitignored
 ```
 
-Deploy `frontend` to Vercel with `NEXT_PUBLIC_API_URL` set to the Worker URL, without a trailing slash.
+Vercel deploys `frontend` on every push to `main`. The Worker URL is set in `frontend/.env.production`.
 
 ## Good to know
 
