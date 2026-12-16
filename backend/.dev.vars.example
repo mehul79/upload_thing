@@ -1,0 +1,6 @@
+# Copy to .dev.vars and fill in.
+APP_PASSWORD=use-a-long-passphrase
+B2_ENDPOINT=https://s3.us-west-004.backblazeb2.com
+B2_BUCKET=
+B2_KEY_ID=
+B2_APP_KEY=
